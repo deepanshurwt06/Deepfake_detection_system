@@ -1,0 +1,38 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+env/
+ENV/
+
+# PyCharm & IDE files
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment & secrets
+.env
+.env.local
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+deepshield.db*
+
+# Runtime media storage & model checkpoints
+shared_storage/
+weights/*.pt
+weights/*.pth
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/

@@ -1,0 +1,19 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package.json ./
+RUN npm install
+
+COPY . .
+
+ARG NEXT_PUBLIC_FASTAPI_URL=http://localhost:8000
+ARG NEXT_PUBLIC_USE_MOCK=false
+ENV NEXT_PUBLIC_FASTAPI_URL=$NEXT_PUBLIC_FASTAPI_URL
+ENV NEXT_PUBLIC_USE_MOCK=$NEXT_PUBLIC_USE_MOCK
+
+RUN npm run build
+
+EXPOSE 3000
+
+CMD ["npm", "run", "start"]

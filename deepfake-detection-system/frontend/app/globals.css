@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ivory: #F4EFE6;
+  --color-editorial-blue: #1B4982;
+  --color-editorial-blue-deep: #163E73;
+  --color-coral: #F06A3E;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ivory);
+    color: var(--color-editorial-blue);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-editorial-blue);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-coral);
+    color: #ffffff;
+  }
+}
+
+@layer utilities {
+  .text-outline-blue {
+    -webkit-text-stroke: 2px #1B4982;
+    color: transparent;
+  }
+
+  .text-outline-ivory {
+    -webkit-text-stroke: 2px #F4EFE6;
+    color: transparent;
+  }
+}
+
+@keyframes veritasFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: veritasFadeUp 220ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #1B4982 !important;
+  }
+
+  .no-print,
+  header,
+  nav,
+  footer {
+    display: none !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+  }
+}

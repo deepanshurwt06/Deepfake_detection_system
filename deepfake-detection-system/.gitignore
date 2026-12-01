@@ -1,0 +1,27 @@
+# Dependencies & Virtual Environments
+node_modules/
+.next/
+out/
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Runtime Storage & Databases
+backend/shared_storage/
+backend/weights/
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+*.db
+*.db-shm
+*.db-wal
+
+# Environment & OS files
+.env
+.DS_Store
+Thumbs.db
+*.log
